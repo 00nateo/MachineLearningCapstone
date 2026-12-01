@@ -1,0 +1,7 @@
+{
+  "period": "2025-01-01 to 2026-08-31 (fold 3 test)",
+  "zones": 263,
+  "top20_share_of_hotspot_hours": 0.5522417847282813,
+  "zones_ever_surge_eligible": 252,
+  "share_of_surge_hours_that_are_hotspots": 0.15665012558965877
+}
