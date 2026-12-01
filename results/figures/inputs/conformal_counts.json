@@ -1,0 +1,10 @@
+{
+  "test": {
+    "hotspots_all": 390827.0,
+    "hotspots_nws_warning": 8112.0
+  },
+  "2024H2 reference": {
+    "hotspots_all": 118311.0,
+    "hotspots_nws_warning": 378.0
+  }
+}

@@ -1,9 +1,14 @@
 # Results so far
 
 Team reference for every model run to date. Everything here is NYC, fold 3 (train → 2022,
-early stop 2023, calibrate 2024, test 2025+; test is predicted but **not scored yet**). No Chicago
-models and no PyTorch runs yet. Write-ups with full reasoning: `README.md` (top-10% label,
-conformal) and `SURGE_LABEL_DESIGN.md` (surge label).
+early stop 2023, calibrate 2024, test Jan 2025–Aug 2026). No Chicago models. Write-ups with
+full reasoning: `README.md` (top-10% label, conformal, PyTorch) and `SURGE_LABEL_DESIGN.md`
+(surge label).
+
+**Test period scored once on 2026-11-29:** see `test/TEST_RESULTS.md` (frozen beforehand in
+`test/TEST_FREEZE.md`; script `scripts/score_test.py`). The tables below are the 2024
+calibrate-year numbers. On test, LightGBM no longer beats the 4-week average on hotspots
+(gap −0.06 F1 points), while the surge models keep a ~9-point lead over persistence.
 
 Refresh after new runs with `python scripts/collect_results.py` (copies `data/results/*.csv` and
 reads each saved model's params and inputs), then update the tables below by hand.
