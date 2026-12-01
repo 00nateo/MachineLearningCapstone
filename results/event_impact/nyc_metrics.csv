@@ -1,0 +1,82 @@
+city,target,metric,estimate,ci_low,ci_high,n_rows,n_sessions
+nyc,"flow extra trips (arrival), per zone pair",MAE model,2.0612392515651297,2.0232081859072384,2.0985765055935057,240065.0,1789
+nyc,"flow extra trips (arrival), per zone pair",MAE venue history,2.06325688047812,2.0258540491946255,2.101024590210247,240065.0,1789
+nyc,"flow extra trips (arrival), per zone pair",MAE no effect,2.35652422012689,2.299182244988427,2.410792313792444,240065.0,1789
+nyc,"flow extra trips (arrival), per zone pair",MAE model minus venue history,-0.00201762891299051,-0.01202204048822426,0.008631641277373557,240065.0,1789
+nyc,"flow extra trips (arrival), per zone pair",MAE model minus no effect,-0.29528496856176023,-0.3349670910224857,-0.25260681768956195,240065.0,1789
+nyc,"flow extra trips (arrival), session total",MAE model,115.27326725285637,109.12511125764135,121.88880614821313,1789.0,1789
+nyc,"flow extra trips (arrival), session total",MAE venue history,115.67593077242486,109.76259414997294,122.26474334066432,1789.0,1789
+nyc,"flow extra trips (arrival), session total",MAE no effect,209.90654595544197,198.89441299675272,219.90713515464907,1789.0,1789
+nyc,"flow extra trips (arrival), session total",MAE model minus venue history,-0.4026635195684918,-2.3707135560158763,1.9204898309722889,1789.0,1789
+nyc,"flow extra trips (arrival), session total",MAE model minus no effect,-94.6332787025856,-103.04617218504708,-86.19889723214858,1789.0,1789
+nyc,"flow extra trips (departure), per zone pair",MAE model,1.894656720464424,1.8652051480951828,1.9290471898132504,294431.0,1789
+nyc,"flow extra trips (departure), per zone pair",MAE venue history,1.9365024035809275,1.9069561042219743,1.9690037036497066,294431.0,1789
+nyc,"flow extra trips (departure), per zone pair",MAE no effect,2.1555710764798808,2.1128710753148097,2.203823620687396,294431.0,1789
+nyc,"flow extra trips (departure), per zone pair",MAE model minus venue history,-0.041845683116503496,-0.050704994494500964,-0.03344219031330134,294431.0,1789
+nyc,"flow extra trips (departure), per zone pair",MAE model minus no effect,-0.26091435601545676,-0.29522185746801655,-0.23176079944200473,294431.0,1789
+nyc,"flow extra trips (departure), session total",MAE model,117.50827977384077,111.71488763513887,123.23455060729128,1789.0,1789
+nyc,"flow extra trips (departure), session total",MAE venue history,130.61892686593168,124.67250678536399,136.60572464021496,1789.0,1789
+nyc,"flow extra trips (departure), session total",MAE no effect,221.01587345950122,212.18879413545756,231.0174075867071,1789.0,1789
+nyc,"flow extra trips (departure), session total",MAE model minus venue history,-13.110647092090915,-15.60821170617208,-10.649300669913101,1789.0,1789
+nyc,"flow extra trips (departure), session total",MAE model minus no effect,-103.50759368566045,-113.46414158477324,-94.56647852040399,1789.0,1789
+nyc,flow top-10 zones' share of extra trips (arrival),model,0.2699291752751486,,,,1628
+nyc,flow top-10 zones' share of extra trips (arrival),venue history,0.26702258002953255,,,,1628
+nyc,flow top-10 zones' share of extra trips (arrival),best possible,0.46071969485210007,,,,1628
+nyc,flow top-10 zones' share of extra trips (departure),model,0.3024874775596873,,,,1645
+nyc,flow top-10 zones' share of extra trips (departure),venue history,0.3009902971174999,,,,1645
+nyc,flow top-10 zones' share of extra trips (departure),best possible,0.4661475871254355,,,,1645
+nyc,"extra pickups per hour (trips), venue zone",MAE model,39.64188942391652,38.24788218858293,41.05160673998524,16101.0,1789
+nyc,"extra pickups per hour (trips), venue zone",MAE venue history,40.80639793709479,39.49263317014,42.22630804032161,16101.0,1789
+nyc,"extra pickups per hour (trips), venue zone",MAE no effect,47.99193232600164,46.39981941745712,49.67573444491783,16101.0,1789
+nyc,"extra pickups per hour (trips), venue zone",MAE model minus venue history,-1.1645085131782764,-1.4774932464925525,-0.8452618996501847,16101.0,1789
+nyc,"extra pickups per hour (trips), venue zone",MAE model minus no effect,-8.350042902085121,-9.404695330407659,-7.387020904317564,16101.0,1789
+nyc,"extra pickups per hour (trips), adjacent zones",MAE model,29.81300079273535,28.85961160860826,30.898892752758105,99369.0,1789
+nyc,"extra pickups per hour (trips), adjacent zones",MAE venue history,29.92432377686116,28.96518113043699,30.988616467419693,99369.0,1789
+nyc,"extra pickups per hour (trips), adjacent zones",MAE no effect,29.74473550724117,28.77178014240276,30.91162164657647,99369.0,1789
+nyc,"extra pickups per hour (trips), adjacent zones",MAE model minus venue history,-0.11132298412580965,-0.2501281082778358,0.02853760893352256,99369.0,1789
+nyc,"extra pickups per hour (trips), adjacent zones",MAE model minus no effect,0.06826528549418143,-0.25546261074119975,0.3623645847756502,99369.0,1789
+nyc,"extra dropoffs per hour at the venue (trips), venue zone",MAE model,37.7851644910066,36.318153764905844,39.380429814062204,16101.0,1789
+nyc,"extra dropoffs per hour at the venue (trips), venue zone",MAE venue history,38.66906217298831,37.21453062141722,40.325121040455535,16101.0,1789
+nyc,"extra dropoffs per hour at the venue (trips), venue zone",MAE no effect,50.20104274801032,48.30406679302663,52.32701041565003,16101.0,1789
+nyc,"extra dropoffs per hour at the venue (trips), venue zone",MAE model minus venue history,-0.8838976819817148,-1.3473193341754914,-0.4116207869846197,16101.0,1789
+nyc,"extra dropoffs per hour at the venue (trips), venue zone",MAE model minus no effect,-12.415878257003726,-13.797366342222142,-11.071753606110137,16101.0,1789
+nyc,"local trip speed change (%), venue zone",MAE model,6.6138063300629835,6.403275775631463,6.815141207997174,14992.0,1774
+nyc,"local trip speed change (%), venue zone",MAE venue history,6.646584486481103,6.436709560799846,6.856483180748611,14992.0,1774
+nyc,"local trip speed change (%), venue zone",MAE no effect,6.856551387302129,6.65273391464792,7.067601791096314,14992.0,1774
+nyc,"local trip speed change (%), venue zone",MAE model minus venue history,-0.032778156418119764,-0.06825402204721687,0.0024304223075566327,14992.0,1774
+nyc,"local trip speed change (%), venue zone",MAE model minus no effect,-0.2427450572391452,-0.3175916373692747,-0.16773808404654483,14992.0,1774
+nyc,"local trip speed change (%), adjacent zones",MAE model,6.077698033596217,5.935085543872269,6.212790571300748,92501.0,1789
+nyc,"local trip speed change (%), adjacent zones",MAE venue history,6.150094633656934,6.00229327177317,6.2908266744916155,92501.0,1789
+nyc,"local trip speed change (%), adjacent zones",MAE no effect,6.15143186286829,6.008018864553419,6.290948212938061,92501.0,1789
+nyc,"local trip speed change (%), adjacent zones",MAE model minus venue history,-0.07239660006071702,-0.09468267621808305,-0.05067637519913744,92501.0,1789
+nyc,"local trip speed change (%), adjacent zones",MAE model minus no effect,-0.07373382927207306,-0.11354225728149211,-0.03506855026674682,92501.0,1789
+nyc,"rider wait change (s), venue zone",MAE model,51.95240517176431,50.38725675812613,53.568244832638165,14983.0,1773
+nyc,"rider wait change (s), venue zone",MAE venue history,51.87382890992743,50.25856471936729,53.483524953316774,14983.0,1773
+nyc,"rider wait change (s), venue zone",MAE no effect,57.116216075968595,55.367176554939654,58.93131950531003,14983.0,1773
+nyc,"rider wait change (s), venue zone",MAE model minus venue history,0.07857626183687927,-0.2996997547933429,0.4496409661656075,14983.0,1773
+nyc,"rider wait change (s), venue zone",MAE model minus no effect,-5.163810904204283,-5.971396158103811,-4.366113152026863,14983.0,1773
+nyc,"rider wait change (s), adjacent zones",MAE model,42.12585037471857,41.170608577912766,43.13965623848664,92471.0,1789
+nyc,"rider wait change (s), adjacent zones",MAE venue history,42.473888631934386,41.47898193744049,43.501164806479984,92471.0,1789
+nyc,"rider wait change (s), adjacent zones",MAE no effect,42.91230934296207,41.92793728296053,43.97969795320074,92471.0,1789
+nyc,"rider wait change (s), adjacent zones",MAE model minus venue history,-0.34803825721581916,-0.5443796923012038,-0.165919193654915,92471.0,1789
+nyc,"rider wait change (s), adjacent zones",MAE model minus no effect,-0.786458968243501,-1.0656222664546564,-0.4850108942721539,92471.0,1789
+nyc,"fare per mile change (%), venue zone",MAE model,9.030335680943963,8.776744123493256,9.297153438596213,14993.0,1774
+nyc,"fare per mile change (%), venue zone",MAE venue history,9.054826808249729,8.808073947514634,9.31027766271764,14993.0,1774
+nyc,"fare per mile change (%), venue zone",MAE no effect,8.980230404779688,8.710718619913164,9.267321738275626,14993.0,1774
+nyc,"fare per mile change (%), venue zone",MAE model minus venue history,-0.024491127305765303,-0.08641505709945348,0.03674002066291231,14993.0,1774
+nyc,"fare per mile change (%), venue zone",MAE model minus no effect,0.050105276164275736,-0.020508548048433627,0.11563360011862404,14993.0,1774
+nyc,"fare per mile change (%), adjacent zones",MAE model,8.269468351595544,8.050415415866757,8.481887967391668,92501.0,1789
+nyc,"fare per mile change (%), adjacent zones",MAE venue history,8.36846855848702,8.15232608341748,8.58469524810769,92501.0,1789
+nyc,"fare per mile change (%), adjacent zones",MAE no effect,8.098660486374472,7.874266234057862,8.315146228529823,92501.0,1789
+nyc,"fare per mile change (%), adjacent zones",MAE model minus venue history,-0.0990002068914766,-0.14736809515405774,-0.05381520594741236,92501.0,1789
+nyc,"fare per mile change (%), adjacent zones",MAE model minus no effect,0.1708078652210716,0.10862707795393996,0.2433384100932161,92501.0,1789
+nyc,"driver pay per trip-hour change (%), venue zone",MAE model,5.688167200573309,5.523340687876278,5.851510793700465,14993.0,1774
+nyc,"driver pay per trip-hour change (%), venue zone",MAE venue history,5.7448459712835165,5.587196248600455,5.91592024852645,14993.0,1774
+nyc,"driver pay per trip-hour change (%), venue zone",MAE no effect,6.633933582691829,6.422094080642028,6.851981277005724,14993.0,1774
+nyc,"driver pay per trip-hour change (%), venue zone",MAE model minus venue history,-0.05667877071020744,-0.11249693738782271,-0.0014589491632884342,14993.0,1774
+nyc,"driver pay per trip-hour change (%), venue zone",MAE model minus no effect,-0.9457663821185198,-1.0450948787314347,-0.8390650720283344,14993.0,1774
+nyc,"driver pay per trip-hour change (%), adjacent zones",MAE model,4.564533686249073,4.443268102284441,4.6858904884692025,92501.0,1789
+nyc,"driver pay per trip-hour change (%), adjacent zones",MAE venue history,4.698257086830577,4.583711798202902,4.815811535776241,92501.0,1789
+nyc,"driver pay per trip-hour change (%), adjacent zones",MAE no effect,4.483290813903073,4.364746315158495,4.608403534512179,92501.0,1789
+nyc,"driver pay per trip-hour change (%), adjacent zones",MAE model minus venue history,-0.13372340058150467,-0.1768346250427988,-0.0848577082724801,92501.0,1789
+nyc,"driver pay per trip-hour change (%), adjacent zones",MAE model minus no effect,0.08124287234599947,0.02860063983379835,0.13828231377782377,92501.0,1789

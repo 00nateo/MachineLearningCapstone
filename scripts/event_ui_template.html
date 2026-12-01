@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Impact Profile</title>
+<style>
+  :root {
+    --page: #f9f9f7; --surface: #ffffff; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+    --line: #e1e0d9; --axis: #c3c2b7; --blue: #2a78d6; --orange: #eb6834; --red: #d03b3b;
+    --good: #006300; --wash: #f0efec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 2px; }
+  .sub { color: var(--ink2); margin: 0 0 16px; max-width: 80ch; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 14px; }
+  .seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  .seg button { border: 0; background: none; padding: 7px 12px; font: inherit; color: var(--ink2); cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .seg button:focus-visible, select:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+  label.f { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--ink2); }
+  select { font: inherit; padding: 6px 8px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); max-width: 100%; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .card h2 { font-size: 15px; margin: 0 0 2px; }
+  .card h3 { font-size: 13px; margin: 0 0 6px; color: var(--ink2); font-weight: 600; }
+  .answer { margin: 4px 0 6px; }
+  .actual { margin: 0 0 6px; color: var(--ink2); font-size: 13px; }
+  .na { color: var(--ink2); }
+  .maphead { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  #map { width: 100%; height: auto; display: block; background: var(--surface); }
+  #map path { stroke: #fff; stroke-width: 0.6; cursor: default; }
+  #map path.venue { stroke: var(--ink); stroke-width: 2.2; }
+  #map path:hover { stroke: var(--ink); stroke-width: 1.4; }
+  .legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink2); margin-top: 6px; flex-wrap: wrap; }
+  .ramp { width: 160px; height: 10px; border-radius: 5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .chips button { font: inherit; font-size: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink2);
+                  border-radius: 999px; padding: 3px 9px; cursor: pointer; }
+  .chips button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .cards { display: grid; gap: 12px; }
+  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  @media (max-width: 520px) { .lists { grid-template-columns: 1fr; } }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 3px 6px 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink2); font-weight: 600; font-size: 12px; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .chart text { font-size: 10px; fill: var(--ink2); }
+  .chart .bar { cursor: pointer; }
+  .verdict { display: inline-block; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--axis); margin-right: 6px; }
+  .key { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink2); margin-right: 12px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); display: inline-block; }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; padding: 5px 8px; border-radius: 6px; font-size: 12px; display: none; z-index: 5; max-width: 240px; }
+  details { margin-top: 16px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .note { color: var(--ink2); font-size: 13px; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Event Impact Profile</h1>
+  <p class="sub">What a scheduled event changes for rideshare, compared with the same hours on normal weeks.
+    Predictions come from models trained on events before 2024 and use only what is known in advance: venue, event type, weekday and start time.</p>
+
+  <div class="bar">
+    <div class="seg" id="city" role="group" aria-label="City"></div>
+    <div class="seg" id="mode" role="group" aria-label="Mode">
+      <button data-v="new">Plan a new event</button>
+      <button data-v="held">Check against real 2025–26 events</button>
+    </div>
+  </div>
+  <div class="bar" id="controls"></div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="maphead">
+          <div class="seg" id="layer" role="group" aria-label="Map layer"></div>
+          <div class="seg" id="show" role="group" aria-label="Predicted or measured" hidden>
+            <button data-v="pred">Predicted</button><button data-v="act">Measured</button>
+          </div>
+        </div>
+        <svg id="map" role="img" aria-label="Zone map"></svg>
+        <div class="legend" id="legend"></div>
+        <div id="hourpick" hidden>
+          <div class="note" style="margin-top:8px">Hour shown on the map:</div>
+          <div class="chips" id="chips"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h2>Where the extra riders come from and go</h2>
+        <p class="note" style="margin:2px 0 0">Extra trips compared with normal weeks. Arrivals: 2 h before to 30 min after the start. Departures: 1 h before to 2 h after the estimated end.</p>
+        <div class="lists"><div id="listA"></div><div id="listD"></div></div>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+
+  <details>
+    <summary>How well does this work? (held-out 2025–26 events)</summary>
+    <p class="note">Mean absolute error on events the models never saw. “Venue history” is a simple lookup: the average of past events of the same type at the same venue.
+      “No effect” assumes the event changes nothing. The interval is for model minus venue history; an interval that includes 0 means no clear difference.</p>
+    <div class="scroll"><table id="metrics"></table></div>
+  </details>
+  <details>
+    <summary>What this can and cannot tell you</summary>
+    <ul class="note">
+      <li>“Extra” means the event night minus the average of the same weekday and hours 1–4 weeks before and after, skipping weeks with another event at or next to the venue. It is an association, not proof the event caused it.</li>
+      <li>Only completed rideshare trips are seen. Riders who gave up, walked or took transit are invisible.</li>
+      <li>Traffic is measured as the speed of rideshare trips of 3 miles or less that start in the zone. It is a proxy, not a traffic sensor.</li>
+      <li>Driver pay is per hour with a passenger. Time spent waiting or driving to a pickup is not counted.</li>
+      <li>Chicago's public data has no request times or driver pay, and rounds fares and times, so waits and pay are New York only.</li>
+      <li>End times are estimates (concerts are assumed to run 7:30–11 PM), so the departure wave may be off by an hour.</li>
+      <li>“New event” covers venues and event types the model has seen at least 25 times. It cannot predict for a new venue.</li>
+    </ul>
+  </details>
+</div>
+<div id="tip"></div>
+
+<script>
+const D = /*__DATA__*/null;
+const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const BLUES = ["#e9f1fc", "#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"];
+const EMPTY = "#eeede8", SLOW = "#d03b3b", FAST = "#2a78d6", MID = "#f0efec";
+const S = { city: "nyc", mode: "new", layer: "d", show: "pred", off: null, sel: {} };
+const $ = id => document.getElementById(id);
+const C = () => D[S.city];
+
+function hex(c) { return [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); }
+function mix(a, b, t) { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; }
+function ramp(stops, t) { t = Math.max(0, Math.min(1, t)) * (stops.length - 1); const i = Math.min(stops.length - 2, Math.floor(t)); return mix(stops[i], stops[i + 1], t - i); }
+function diverge(v, lim, badHigh) { const t = Math.max(-1, Math.min(1, v / lim)); const bad = badHigh ? t > 0 : t < 0; return mix(MID, bad ? SLOW : FAST, Math.abs(t)); }
+function clock(h) { h = ((h % 24) + 24) % 24; const m = Math.round((h % 1) * 60), H = Math.floor(h); return ((H + 11) % 12 + 1) + (m ? ":" + String(m).padStart(2, "0") : "") + (H < 12 ? " AM" : " PM"); }
+function span(h) { return clock(h) + "–" + clock(h + 1); }
+function signed(v, unit, nd) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(nd || 0) + unit; }
+function pairs(a) { const m = new Map(); for (let i = 0; i < a.length; i += 2) m.set(a[i], a[i + 1]); return m; }
+function zname(z) { const e = C().zones[z]; return e ? e[0] : S.city === "nyc" && +z === 265 ? "Outside NYC" : S.city === "nyc" && +z === 1 ? "Newark Airport" : "zone " + z; }
+
+function seg(el, opts, cur, on) {
+  el.innerHTML = "";
+  opts.forEach(([v, label]) => {
+    const b = document.createElement("button");
+    b.textContent = label; b.setAttribute("aria-pressed", v === cur);
+    b.onclick = () => on(v); el.appendChild(b);
+  });
+}
+function pick(label, opts, cur, on) {
+  const l = document.createElement("label"); l.className = "f"; l.textContent = label;
+  const s = document.createElement("select");
+  opts.forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; if (String(v) === String(cur)) o.selected = true; s.appendChild(o); });
+  s.onchange = () => on(s.value); l.appendChild(s); return l;
+}
+
+// ---- which event is on screen
+function selection() {
+  const c = C(), s = S.sel[S.city] || (S.sel[S.city] = {});
+  if (S.mode === "held") {
+    if (s.held == null) s.held = Math.max(0, c.held.findIndex(h => h.pred.d.length > 20));
+    const h = c.held[s.held];
+    return { zone: h.zone, hour: h.hour, dur: h.dur, pred: h.pred, act: h.act, held: h };
+  }
+  const v = c.venues.find(x => x.name === s.venue) || c.venues[0]; s.venue = v.name;
+  const l = v.leagues.find(x => x.id === s.league) || v.leagues[0]; s.league = l.id;
+  if (s.dow == null) s.dow = 5;
+  if (s.hour == null || s.hourFor !== v.name + l.id) { s.hour = l.hour; s.hourFor = v.name + l.id; }
+  return { zone: v.zone, hour: +s.hour, dur: l.dur, pred: c.preds[[v.name, l.id, s.dow, s.hour].join("|")], venue: v, league: l };
+}
+
+function controls() {
+  const c = C(), s = S.sel[S.city], box = $("controls"); box.innerHTML = "";
+  if (S.mode === "held") {
+    box.appendChild(pick("Real event the model never saw (" + c.held.length + " examples)",
+      c.held.map((h, i) => [i, h.start.slice(0, 10) + " · " + h.venue + " · " + h.title]), s.held, v => { s.held = +v; S.off = null; draw(); }));
+    return;
+  }
+  const v = c.venues.find(x => x.name === s.venue);
+  box.appendChild(pick("Venue", c.venues.map(x => [x.name, x.name]), s.venue, x => { s.venue = x; s.league = null; S.off = null; draw(); }));
+  box.appendChild(pick("Event type", v.leagues.map(l => [l.id, l.label]), s.league, x => { s.league = x; S.off = null; draw(); }));
+  box.appendChild(pick("Day", DAYS.map((d, i) => [i, d]), s.dow, x => { s.dow = +x; draw(); }));
+  box.appendChild(pick("Start time", c.hours.map(h => [h, clock(h)]), s.hour, x => { s.hour = +x; draw(); }));
+}
+
+// ---- reading a profile
+const UNIT = { speed_pct: "%", fare_pct: "%", pay_pct: "%", wait_delta_s: " s", extra_pickups: "", extra_dropoffs: "" };
+function peak(arr, from, want) { // index of max (want=1) or min (want=-1) at offsets >= from
+  let best = -1; const offs = C().offsets;
+  arr.forEach((v, i) => { if (v == null || offs[i] < from) return; if (best < 0 || want * v > want * arr[best]) best = i; });
+  return best;
+}
+function summarize(sel, data) {
+  const p = data.p, offs = C().offsets, t = i => span(sel.hour + offs[i]), out = {};
+  const dep = peak(p.extra_pickups, 1, 1); out.dep = dep;
+  const slowB = peak(p.speed_pct, -9, -1), parts = [];
+  const before = p.speed_pct.map((v, i) => offs[i] < 1 ? v : null), after = p.speed_pct.map((v, i) => offs[i] >= 1 ? v : null);
+  const ib = peak(before, -9, -1), ia = peak(after, -9, -1);
+  if (ib >= 0 && before[ib] <= -2) parts.push("about " + Math.abs(before[ib]).toFixed(0) + "% slower around the start (" + t(ib) + ")");
+  if (ia >= 0 && after[ia] <= -2) parts.push("about " + Math.abs(after[ia]).toFixed(0) + "% slower afterwards (" + t(ia) + ")");
+  out.traffic = parts.length ? "Short trips near " + zname(sel.zone) + " run " + parts.join(" and ") + ". If you are not going to the event, avoid the area then."
+    : "No meaningful slowdown near " + zname(sel.zone) + " (under 2% at every hour).";
+  out.slow = slowB;
+  if (p.wait_delta_s) {
+    const iw = peak(p.wait_delta_s, 1, 1);
+    if (iw >= 0 && p.wait_delta_s[iw] >= 15) {
+      let best = null;
+      Object.entries(data.r).forEach(([z, a]) => { const v = a[1][iw]; if (v != null && (best == null || v < best[1])) best = [z, v]; });
+      out.wait = "Riders wait about " + Math.round(p.wait_delta_s[iw]) + " s longer than normal at " + t(iw) + ". Leave before then"
+        + (best && best[1] < p.wait_delta_s[iw] - 10 ? ", or request from " + zname(best[0]) + " (" + signed(best[1], " s") + ")." : ".");
+    } else out.wait = "No meaningful extra wait (under 15 s at every hour after the start).";
+    out.waitAt = iw;
+  }
+  const ifa = peak(p.fare_pct, 1, 1);
+  out.price = ifa >= 0 && p.fare_pct[ifa] >= 3 ? "Fares per mile are about " + p.fare_pct[ifa].toFixed(0) + "% above normal at " + t(ifa) + "."
+    : "No meaningful price change (under 3% at every hour after the start).";
+  out.priceAt = ifa;
+  if (dep >= 0) {
+    const extra = p.extra_pickups[dep], pay = p.pay_pct ? p.pay_pct[dep] : p.fare_pct[dep], what = p.pay_pct ? "pay per trip-hour" : "fares per mile";
+    const verdict = extra >= 30 && pay >= 3 ? "Worth going" : extra >= 30 ? "Busy, not better paid" : "Not worth a special trip";
+    out.verdict = verdict;
+    out.worth = "At " + t(dep) + ": about " + Math.round(extra) + " extra pickups an hour in " + zname(sel.zone) + ", with " + what + " " + signed(pay, "%") + " vs normal.";
+  }
+  return out;
+}
+
+// ---- small bar chart
+function chart(sel, key, color, zeroBad) {
+  const offs = C().offsets, pred = sel.pred.p[key], act = sel.act ? sel.act.p[key] : null;
+  const all = pred.concat(act || []).filter(v => v != null);
+  let lo = Math.min(0, ...all), hi = Math.max(0, ...all); if (hi - lo < 1e-9) hi = 1;
+  const dmin = lo, dmax = hi, pad = (hi - lo) * 0.12; lo -= lo < 0 ? pad : 0; hi += hi > 0 ? pad : 0;
+  const W = 420, H = 118, L = 34, B = 20, T = 6, w = (W - L - 6) / offs.length, y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  let s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" width="100%" role="img">';
+  [dmin < 0 ? dmin : null, 0, dmax > 0 ? dmax : null].forEach(v => { if (v == null) return;
+    s += '<line x1="' + L + '" x2="' + W + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (v === 0 ? "#c3c2b7" : "#e1e0d9") + '"/>';
+    s += '<text x="' + (L - 4) + '" y="' + (y(v) + 3) + '" text-anchor="end">' + (Math.abs(v) >= 10 ? Math.round(v) : v.toFixed(1)) + "</text>"; });
+  offs.forEach((o, i) => {
+    const x = L + i * w, v = pred[i], on = i === S.off;
+    s += '<g class="bar" data-off="' + i + '"><rect x="' + x + '" y="' + T + '" width="' + w + '" height="' + (H - T - B) + '" fill="' + (on ? "#f0efec" : "transparent") + '"/>';
+    if (v != null) { const y0 = y(0), y1 = y(v); s += '<rect x="' + (x + w * 0.22) + '" y="' + Math.min(y0, y1) + '" width="' + (w * 0.56) + '" height="' + Math.max(1, Math.abs(y1 - y0)) + '" rx="2" fill="' + color + '"><title>' + span(sel.hour + o) + ": " + signed(v, UNIT[key], 1) + "</title></rect>"; }
+    if (act && act[i] != null) s += '<circle cx="' + (x + w / 2) + '" cy="' + y(act[i]) + '" r="4" fill="#0b0b0b" stroke="#fff" stroke-width="1.5"><title>Measured ' + span(sel.hour + o) + ": " + signed(act[i], UNIT[key], 1) + "</title></circle>";
+    s += '<text x="' + (x + w / 2) + '" y="' + (H - 6) + '" text-anchor="middle"' + (o === 0 ? ' font-weight="700"' : "") + ">" + clock(sel.hour + o).replace(" ", "").replace("M", "").toLowerCase() + "</text></g>";
+  });
+  return s + "</svg>";
+}
+
+function cards(sel) {
+  const sp = summarize(sel, sel.pred), sa = sel.act ? summarize(sel, sel.act) : null, city = S.city;
+  const key = '<div><span class="key"><span class="sw" style="background:COLOR"></span>predicted</span>' + (sa ? '<span class="key"><span class="dot"></span>measured that night</span>' : "") + "</div>";
+  const block = (title, q, ans, actual, k, color) => '<div class="card"><h3>' + q + "</h3><h2>" + title + '</h2><p class="answer">' + ans + "</p>"
+    + (actual ? '<p class="actual"><b>What was measured:</b> ' + actual + "</p>" : "") + (k ? chart(sel, k, color) + key.replace("COLOR", color) : "") + "</div>";
+  const noData = what => '<span class="na">Not available for Chicago: the city’s public trip data has no ' + what + ".</span>";
+  let h = "";
+  h += block("Traffic near the venue", "How much slower is traffic? When should others avoid the area?", sp.traffic, sa && sa.traffic, "speed_pct", "#2a78d6");
+  h += city === "nyc" ? block("Rider wait", "How long do riders wait? Where should they request from?", sp.wait, sa && sa.wait, "wait_delta_s", "#eb6834")
+    : block("Rider wait", "How long do riders wait?", noData("request times"), null, null);
+  h += block("Prices", "How do prices change?", sp.price, sa && sa.price, "fare_pct", "#1baf7a");
+  const v = x => x && x.verdict ? '<span class="verdict">' + x.verdict + "</span>" + x.worth : "No departure peak found.";
+  h += block("Is it worth it for drivers?", "Extra pickups per hour" + (city === "nyc" ? ", and driver pay per hour with a passenger" : " (driver pay is not published for Chicago, so fares stand in)"),
+    v(sp), sa && v(sa), "extra_pickups", "#6250d6");
+  if (city === "nyc") h += '<div class="card"><h3>Driver pay per hour with a passenger, vs normal</h3>' + chart(sel, "pay_pct", "#6250d6") + "</div>";
+  $("cards").innerHTML = h + '<p class="note" style="margin:0">Times on the charts are clock hours; the bold one is the start. Click an hour to show it on the map’s traffic and wait layers.</p>';
+  $("cards").querySelectorAll(".bar").forEach(g => g.onclick = () => { S.off = +g.dataset.off; if (S.layer === "a" || S.layer === "d") S.layer = "speed"; draw(); });
+  return sp;
+}
+
+// ---- map
+function map(sel, sp) {
+  const c = C(), data = S.mode === "held" && S.show === "act" ? sel.act : sel.pred, svg = $("map");
+  if (S.off == null) S.off = sp.dep >= 0 ? sp.dep : 3;
+  const flow = S.layer === "a" || S.layer === "d", second = c.targets.includes("wait_delta_s") ? "wait_delta_s" : "fare_pct";
+  let val = new Map(), fill, legend;
+  if (flow) {
+    val = pairs(data[S.layer]); const mx = Math.max(10, ...val.values());
+    fill = v => ramp(BLUES, Math.sqrt(v / mx));
+    legend = '<span>0</span><span class="ramp" style="background:linear-gradient(90deg,' + BLUES.join(",") + ')"></span><span>' + Math.round(mx) + " extra trips " + (S.layer === "a" ? "from" : "to") + " the zone</span>";
+  } else {
+    const k = S.layer === "speed" ? 0 : 1, key = S.layer === "speed" ? "speed_pct" : second, lim = key === "speed_pct" ? 15 : key === "fare_pct" ? 30 : 120;
+    Object.entries(data.r).forEach(([z, a]) => { if (a[k][S.off] != null) val.set(+z, a[k][S.off]); });
+    if (data.p[key][S.off] != null) val.set(sel.zone, data.p[key][S.off]);
+    fill = v => diverge(v, lim, key !== "speed_pct");
+    const u = UNIT[key], worse = key === "speed_pct" ? "slower" : key === "fare_pct" ? "pricier" : "longer wait", better = key === "speed_pct" ? "faster" : key === "fare_pct" ? "cheaper" : "shorter wait";
+    legend = "<span>" + (key === "speed_pct" ? "−" + lim + u + " " + worse : "−" + lim + u + " " + better) + '</span><span class="ramp" style="background:linear-gradient(90deg,'
+      + (key === "speed_pct" ? SLOW + "," + MID + "," + FAST : FAST + "," + MID + "," + SLOW) + ')"></span><span>+' + lim + u + " " + (key === "speed_pct" ? better : worse) + " · venue zone and its neighbors at " + span(sel.hour + c.offsets[S.off]) + "</span>";
+  }
+  svg.setAttribute("viewBox", "0 0 1000 " + c.height);
+  let h = "", top = "";
+  Object.entries(c.zones).forEach(([z, e]) => {
+    const v = val.get(+z), isV = +z === sel.zone, unit = flow ? " extra trips" : UNIT[S.layer === "speed" ? "speed_pct" : second];
+    const p = '<path d="' + e[1] + '" fill="' + (v == null ? EMPTY : fill(v)) + '"' + (isV ? ' class="venue"' : "") + ' data-t="' + e[0].replace(/"/g, "") + (isV ? " (venue)" : "")
+      + (v == null ? "" : ": " + (flow ? Math.round(v) : signed(v, "", 1)) + unit) + '"/>';
+    if (isV) top = p; else h += p;
+  });
+  const ve = c.zones[sel.zone];
+  svg.innerHTML = h + top + (ve ? '<circle cx="' + ve[2] + '" cy="' + ve[3] + '" r="7" fill="#0b0b0b" stroke="#fff" stroke-width="2.5" pointer-events="none"/>' : "");
+  $("legend").innerHTML = legend + '<span class="key" style="margin-left:auto"><span class="dot"></span>venue</span>';
+  $("hourpick").hidden = flow;
+  seg($("chips"), c.offsets.map((o, i) => [i, clock(sel.hour + o)]), S.off, v => { S.off = v; draw(); });
+  seg($("layer"), [["a", "Riders come from"], ["d", "Riders go to"], ["speed", "Traffic"], ["second", second === "wait_delta_s" ? "Rider wait" : "Prices"]], S.layer, v => { S.layer = v; draw(); });
+}
+
+function lists(sel) {
+  const make = (k, title) => {
+    const p = pairs(sel.pred[k]), a = sel.act ? pairs(sel.act[k]) : null, rows = [...p.entries()].slice(0, 7);
+    let h = "<h3>" + title + '</h3><table><tr><th>Zone</th><th class="n">Predicted</th>' + (a ? '<th class="n">Measured</th>' : "") + "</tr>";
+    rows.forEach(([z, v]) => h += "<tr><td>" + zname(z) + '</td><td class="n">' + v + "</td>" + (a ? '<td class="n">' + (a.get(z) || 0) + "</td>" : "") + "</tr>");
+    const tot = m => [...m.values()].reduce((x, y) => x + y, 0);
+    h += "<tr><td><b>All zones</b></td><td class=\"n\"><b>" + tot(p) + "</b></td>" + (a ? '<td class="n"><b>' + tot(a) + "</b></td>" : "") + "</tr>";
+    return h + "</table>" + (rows.length ? "" : '<p class="note">No zone gains a full extra trip.</p>');
+  };
+  $("listA").innerHTML = make("a", "Top origins before the event"); $("listD").innerHTML = make("d", "Top destinations after");
+}
+
+function metrics() {
+  let h = '<tr><th>What is predicted</th><th class="n">Model</th><th class="n">Venue history</th><th class="n">No effect</th><th class="n">Model − history, 95% interval</th><th class="n">Events</th></tr>';
+  C().metrics.forEach(r => h += "<tr><td>" + r[0] + '</td><td class="n">' + r[1] + '</td><td class="n">' + r[2] + '</td><td class="n">' + r[3] + '</td><td class="n">' + signed(r[4], "", 2) + " to " + signed(r[5], "", 2) + '</td><td class="n">' + r[6] + "</td></tr>");
+  $("metrics").innerHTML = h;
+}
+
+function draw() {
+  seg($("city"), Object.keys(D).map(k => [k, D[k].label]), S.city, v => { S.city = v; S.off = null; draw(); });
+  $("mode").querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.v === S.mode); b.onclick = () => { S.mode = b.dataset.v; S.off = null; S.show = "pred"; draw(); }; });
+  $("show").hidden = S.mode !== "held";
+  $("show").querySelectorAll("button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.v === S.show); b.onclick = () => { S.show = b.dataset.v; draw(); }; });
+  const sel = selection(); controls();
+  if (S.off == null) S.off = Math.max(0, summarize(sel, sel.pred).dep);
+  const sp = cards(sel); map(sel, sp); lists(sel); metrics();
+}
+const tip = $("tip");
+$("map").addEventListener("mousemove", e => { const t = e.target.dataset && e.target.dataset.t; if (!t) { tip.style.display = "none"; return; }
+  tip.textContent = t; tip.style.display = "block"; tip.style.left = Math.min(window.innerWidth - 250, e.clientX + 12) + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+$("map").addEventListener("mouseleave", () => tip.style.display = "none");
+draw();
+</script>
+</body>
+</html>

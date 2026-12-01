@@ -1,0 +1,62 @@
+city,target,metric,estimate,ci_low,ci_high,n_rows,n_sessions
+chicago,"flow extra trips (arrival), per zone pair",MAE model,6.469507821675917,6.214874430397626,6.730026107944129,60601.0,923
+chicago,"flow extra trips (arrival), per zone pair",MAE venue history,6.459469358641696,6.200407347324272,6.710445865877729,60601.0,923
+chicago,"flow extra trips (arrival), per zone pair",MAE no effect,10.18952280372554,9.659558090116148,10.712024093674845,60601.0,923
+chicago,"flow extra trips (arrival), per zone pair",MAE model minus venue history,0.010038463034220513,-0.08512905554996637,0.10228701693759723,60601.0,923
+chicago,"flow extra trips (arrival), per zone pair",MAE model minus no effect,-3.720014982049623,-4.169208692489175,-3.230533286991028,60601.0,923
+chicago,"flow extra trips (arrival), session total",MAE model,272.0329482299096,253.57260440198814,289.2292072996915,923.0,923
+chicago,"flow extra trips (arrival), session total",MAE venue history,274.29222502492803,257.5177972687932,292.21563322306247,923.0,923
+chicago,"flow extra trips (arrival), session total",MAE no effect,580.7298096269926,541.1087727325489,618.4768295349018,923.0,923
+chicago,"flow extra trips (arrival), session total",MAE model minus venue history,-2.2592767950184225,-10.258297957714849,5.143951107147816,923.0,923
+chicago,"flow extra trips (arrival), session total",MAE model minus no effect,-308.696861397083,-343.64288052522704,-270.8941866597638,923.0,923
+chicago,"flow extra trips (departure), per zone pair",MAE model,6.05093146376472,5.768922283775049,6.326055964754677,61586.0,923
+chicago,"flow extra trips (departure), per zone pair",MAE venue history,6.2561091475191075,5.98116765268359,6.525958407908489,61586.0,923
+chicago,"flow extra trips (departure), per zone pair",MAE no effect,7.8672220843327105,7.4515214859724095,8.316712885406636,61586.0,923
+chicago,"flow extra trips (departure), per zone pair",MAE model minus venue history,-0.20517768375438727,-0.3067281597548793,-0.09531488031240982,61586.0,923
+chicago,"flow extra trips (departure), per zone pair",MAE model minus no effect,-1.8162906205679903,-2.1634966693675093,-1.4589060763174246,61586.0,923
+chicago,"flow extra trips (departure), session total",MAE model,252.96718230052537,233.9496744544647,271.50331820000616,923.0,923
+chicago,"flow extra trips (departure), session total",MAE venue history,277.3159132985499,258.427622119956,296.1868566305236,923.0,923
+chicago,"flow extra trips (departure), session total",MAE no effect,428.6675862869524,399.53140932131254,458.6590779936028,923.0,923
+chicago,"flow extra trips (departure), session total",MAE model minus venue history,-24.348730998024536,-33.269461112026,-15.74845589635797,923.0,923
+chicago,"flow extra trips (departure), session total",MAE model minus no effect,-175.70040398642706,-203.32699841692354,-147.27067993726266,923.0,923
+chicago,flow top-10 zones' share of extra trips (arrival),model,0.6922964885338873,,,,837
+chicago,flow top-10 zones' share of extra trips (arrival),venue history,0.6952701280624243,,,,837
+chicago,flow top-10 zones' share of extra trips (arrival),best possible,0.8070059906241551,,,,837
+chicago,flow top-10 zones' share of extra trips (departure),model,0.6704764989470846,,,,836
+chicago,flow top-10 zones' share of extra trips (departure),venue history,0.6780390158185879,,,,836
+chicago,flow top-10 zones' share of extra trips (departure),best possible,0.796514983206201,,,,836
+chicago,"extra pickups per hour (trips), venue zone",MAE model,91.02403195630664,85.59635744037979,96.02267333067776,8307.0,923
+chicago,"extra pickups per hour (trips), venue zone",MAE venue history,90.82374931310974,85.8723385534424,96.1329746129129,8307.0,923
+chicago,"extra pickups per hour (trips), venue zone",MAE no effect,103.81297342459315,97.46788018352277,109.91624960231486,8307.0,923
+chicago,"extra pickups per hour (trips), venue zone",MAE model minus venue history,0.2002826431968998,-2.1079401381455667,2.4772010523497703,8307.0,923
+chicago,"extra pickups per hour (trips), venue zone",MAE model minus no effect,-12.78894146828651,-17.21581735609502,-8.477669120704658,8307.0,923
+chicago,"extra pickups per hour (trips), adjacent zones",MAE model,61.44628009492991,57.79797511971453,65.18976903641109,43785.0,923
+chicago,"extra pickups per hour (trips), adjacent zones",MAE venue history,61.69137374933727,58.44453753364038,65.43939527450421,43785.0,923
+chicago,"extra pickups per hour (trips), adjacent zones",MAE no effect,57.91924914490176,54.5010333960911,61.741023624884214,43785.0,923
+chicago,"extra pickups per hour (trips), adjacent zones",MAE model minus venue history,-0.24509365440735564,-1.4743256020634152,0.964326277072014,43785.0,923
+chicago,"extra pickups per hour (trips), adjacent zones",MAE model minus no effect,3.5270309500281485,1.7846837046816106,5.267603668673375,43785.0,923
+chicago,"extra dropoffs per hour at the venue (trips), venue zone",MAE model,92.04777611668128,86.80358028748873,97.19583006334936,8307.0,923
+chicago,"extra dropoffs per hour at the venue (trips), venue zone",MAE venue history,94.24968056211682,89.1274479733245,99.29880927192438,8307.0,923
+chicago,"extra dropoffs per hour at the venue (trips), venue zone",MAE no effect,131.7587571010106,123.96165245389723,139.46476568098058,8307.0,923
+chicago,"extra dropoffs per hour at the venue (trips), venue zone",MAE model minus venue history,-2.201904445435545,-3.708375568083744,-0.7227524758147206,8307.0,923
+chicago,"extra dropoffs per hour at the venue (trips), venue zone",MAE model minus no effect,-39.71098098432931,-45.559389130431185,-33.738479163354775,8307.0,923
+chicago,"local trip speed change (%), venue zone",MAE model,6.03607174480553,5.776937278139385,6.282519607906468,8284.0,923
+chicago,"local trip speed change (%), venue zone",MAE venue history,6.065673803825887,5.809989892840374,6.31629281037144,8284.0,923
+chicago,"local trip speed change (%), venue zone",MAE no effect,6.9641283314914135,6.669301006854055,7.253611569327943,8284.0,923
+chicago,"local trip speed change (%), venue zone",MAE model minus venue history,-0.029602059020357174,-0.07423199097708524,0.011883557078657356,8284.0,923
+chicago,"local trip speed change (%), venue zone",MAE model minus no effect,-0.9280565866858836,-1.0766393011384763,-0.783803704251649,8284.0,923
+chicago,"local trip speed change (%), adjacent zones",MAE model,5.782114414615878,5.631591170166518,5.947424623554519,41586.0,923
+chicago,"local trip speed change (%), adjacent zones",MAE venue history,5.859040121228482,5.705683666681978,6.024175154873638,41586.0,923
+chicago,"local trip speed change (%), adjacent zones",MAE no effect,6.0599969291059335,5.902918452195533,6.231463676712367,41586.0,923
+chicago,"local trip speed change (%), adjacent zones",MAE model minus venue history,-0.07692570661260412,-0.10079079494038017,-0.05308750705663765,41586.0,923
+chicago,"local trip speed change (%), adjacent zones",MAE model minus no effect,-0.27788251449005585,-0.3407888757890056,-0.2212903576267286,41586.0,923
+chicago,"fare per mile change (%), venue zone",MAE model,14.007651092437273,13.491413246064297,14.497546121164488,8284.0,923
+chicago,"fare per mile change (%), venue zone",MAE venue history,14.63993951939672,14.122178600283052,15.17552316393481,8284.0,923
+chicago,"fare per mile change (%), venue zone",MAE no effect,13.621147352009048,13.073901945962593,14.18696666246518,8284.0,923
+chicago,"fare per mile change (%), venue zone",MAE model minus venue history,-0.6322884269594464,-0.7889851591192294,-0.48738132033222853,8284.0,923
+chicago,"fare per mile change (%), venue zone",MAE model minus no effect,0.3865037404282248,0.029680908442162934,0.7131537661755895,8284.0,923
+chicago,"fare per mile change (%), adjacent zones",MAE model,12.358373747954653,11.997652225716541,12.75928253902197,41586.0,923
+chicago,"fare per mile change (%), adjacent zones",MAE venue history,12.598814196339204,12.2500326848649,12.999315556882838,41586.0,923
+chicago,"fare per mile change (%), adjacent zones",MAE no effect,11.877057036649518,11.466139567317063,12.331629905572706,41586.0,923
+chicago,"fare per mile change (%), adjacent zones",MAE model minus venue history,-0.24044044838455036,-0.3189870646924266,-0.17402894849547007,41586.0,923
+chicago,"fare per mile change (%), adjacent zones",MAE model minus no effect,0.4813167113051353,0.32609406721333667,0.6350154168168176,41586.0,923
