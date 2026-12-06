@@ -79,7 +79,24 @@ Top-10 predicted zones capture 27–30% of a session's extra trips in NYC (best 
 - New-event predictions cover venue and event-type pairs seen at least 25 times in training.
   New venues, playoffs and one-off crowds are not covered. One fold, one seed.
 
-## Rebuild
+## Get the models and data without the raw trips
+
+The trained models and the per-event data (69 MB) are in the team's Hugging Face dataset,
+under `event_impact/`. From the repo root:
+
+```sh
+# models + per-event tables -> data/event_impact/
+hf download MLCapstoneRideshare/rideshare-hotspots --repo-type dataset --include "event_impact/*" --local-dir data
+# zone shapes and neighbors the scripts read from the Hugging Face cache
+hf download MLCapstoneRideshare/rideshare-hotspots --repo-type dataset zones_nyc.parquet zones_chicago.parquet zone_adjacency.parquet
+```
+
+Then `python scripts/train_event_impact.py` retrains in under a minute and prints the accuracy
+tables, and `python scripts/export_event_ui.py` rebuilds the demo. Needs lightgbm, duckdb,
+pandas and geopandas (`requirements-torch.txt` environment). When trying changes, compare them
+on the 2024 validation year; the 2025-26 events are the test set.
+
+## Rebuild from raw trips
 
 ```sh
 .venv-torch/bin/python scripts/build_event_impact.py --city nyc chicago   # ~2 min, needs data/trips
